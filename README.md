@@ -78,34 +78,53 @@ sshx
 
 ### 2. Fast CLI & FZF Mode
 
+#### A. 别名极速直连（已保存的主机 - 彻底告别输 IP 和密码）
 ```bash
-# Quick connect (matches name or launches fzf if multiple matches)
+# 敲别名直连终端（若唯一匹配直接连，模糊多项则进入 fzf）
 sshx 238
 sshx 197
 
-# Direct interactive connection
-sshx connect 238
-
-# Test / probe latency and credentials
+# 快捷探测主机延迟与鉴权方式
 sshx test 238
 sshx test 197
 
-# Execute remote command directly
+# 快捷免密执行远端命令
 sshx exec 238 "hostname && uname -a"
 
-# Start configured port forwardings (-L, -R, -D) in foreground
+# 快捷在当前前台/后台开启隧道 (-L, -R, -D)
 sshx tunnel 238
 
-# Deploy public key to remote host
+# 一键免密推送公钥
 sshx copy-id 238
+```
 
-# List all configured servers
+#### B. 临时主机直连（1:1 平替 sshpass，甚至更省事）
+```bash
+# 1. 替代 sshpass 显式传密方式（连 ssh 三个字母都不用打）
+# 等价于: sshpass -p 'Uniontech@2023' ssh mode@10.0.35.197
+sshx -p 'Uniontech@2023' mode@10.0.35.197
+sshx -pUniontech@2023 mode@10.0.35.197
+
+# 2. 连密码都不想输：自动尝试内置常用密码与 ~/.ssh/ 默认公钥
+sshx mode@10.0.35.197
+sshx mode@10.0.35.238
+
+# 3. 临时机器直接带跳板机
+sshx -J 238 -p 'Uniontech@2023' ut003446@10.20.13.115
+
+# 4. 临时机器直接执行命令
+sshx -p 'Uniontech@2023' mode@10.0.35.197 "hostname"
+```
+
+#### C. 管理与云同步
+```bash
+# 列出所有主机
 sshx list
 
-# Fuzzy search picker
+# 交互式 fzf 模糊选择
 sshx fzf
 
-# Backup or restore configuration to GitHub Secret Gist
+# 配置备份与恢复 (GitHub Secret Gist)
 sshx sync push
 sshx sync pull
 ```
