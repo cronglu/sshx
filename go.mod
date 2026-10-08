@@ -1,4 +1,4 @@
-module ssh-manager
+module sshx
 
 go 1.26.0
 

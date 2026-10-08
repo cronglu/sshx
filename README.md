@@ -24,8 +24,8 @@ Built to completely replace `sshpass`, eliminating the hassle of manually typing
 - **One-Click Public Key Deployment (`ssh-copy-id`)**:
   - Press `c` in TUI or run `sshx copy-id <alias>` to automatically deploy your local `~/.ssh/id_*.pub` to the remote server's `~/.ssh/authorized_keys`, upgrading password-based hosts to passwordless key auth.
 - **Standalone Configuration**:
-  - Dedicated configuration file at `~/.ssh/ssh-manager.json`. Does not modify or pollute your system `~/.ssh/config`.
-  - Automatically migrates existing entries from legacy `~/.server_manager.json`.
+  - Dedicated configuration file at `~/.ssh/sshx.json`. Does not modify or pollute your system `~/.ssh/config`.
+  - Automatically migrates existing entries from legacy `~/.ssh/ssh-manager.json` or `~/.server_manager.json`.
 - **Cloud Backup with GitHub Secret Gist**:
   - Backup and restore configurations across machines via GitHub PAT.
   - Supports client-side **AES-256-GCM** encryption with a Master Password before uploading to the cloud.
@@ -38,8 +38,8 @@ Requires Go 1.20+:
 
 ```bash
 # Clone the repository
-git clone https://github.com/cronglu/ssh-manager.git
-cd ssh-manager
+git clone git@github.com:cronglu/sshx.git
+cd sshx
 
 # Build single binary
 go build -o sshx .
@@ -131,7 +131,7 @@ sshx sync pull
 
 ---
 
-## 🛠 Configuration Schema (`~/.ssh/ssh-manager.json`)
+## 🛠 Configuration Schema (`~/.ssh/sshx.json`)
 
 ```json
 {

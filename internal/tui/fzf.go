@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"ssh-manager/internal/config"
+	"sshx/internal/config"
 
 	"github.com/charmbracelet/bubbles/textinput"
 	tea "github.com/charmbracelet/bubbletea"

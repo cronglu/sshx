@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"ssh-manager/internal/config"
-	"ssh-manager/internal/sshlib"
+	"sshx/internal/config"
+	"sshx/internal/sshlib"
 
 	"github.com/charmbracelet/bubbles/textinput"
 	tea "github.com/charmbracelet/bubbletea"

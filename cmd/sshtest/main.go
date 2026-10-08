@@ -22,7 +22,7 @@ import (
 
 	"github.com/zalando/go-keyring"
 
-	"ssh-manager/internal/sshlib"
+	"sshx/internal/sshlib"
 )
 
 const (

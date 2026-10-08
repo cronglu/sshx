@@ -33,8 +33,9 @@ type gistResponse struct {
 }
 
 const (
-	gistFileName = "ssh-manager.json"
-	pbkdf2Iter   = 100000
+	gistFileName       = "sshx.json"
+	legacyGistFileName = "ssh-manager.json"
+	pbkdf2Iter         = 100000
 )
 
 // EncryptedPayload envelope for AES-GCM encrypted gist backups
@@ -189,7 +190,7 @@ func PushToGist(cfg *Config, masterPassword string) (string, error) {
 
 	req.Header.Set("Authorization", "Bearer "+token)
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "ssh-manager-cli")
+	req.Header.Set("User-Agent", "sshx-cli")
 
 	resp, err := client.Do(req)
 	if err != nil {
@@ -229,7 +230,7 @@ func PullFromGist(token, gistID, masterPassword string) (*Config, error) {
 
 	req.Header.Set("Authorization", "Bearer "+token)
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "ssh-manager-cli")
+	req.Header.Set("User-Agent", "sshx-cli")
 
 	client := &http.Client{Timeout: 15 * time.Second}
 	resp, err := client.Do(req)
@@ -250,7 +251,10 @@ func PullFromGist(token, gistID, masterPassword string) (*Config, error) {
 
 	file, ok := gistResp.Files[gistFileName]
 	if !ok {
-		return nil, fmt.Errorf("gist does not contain file '%s'", gistFileName)
+		file, ok = gistResp.Files[legacyGistFileName]
+	}
+	if !ok {
+		return nil, fmt.Errorf("gist does not contain file '%s' or '%s'", gistFileName, legacyGistFileName)
 	}
 
 	rawBytes := []byte(file.Content)

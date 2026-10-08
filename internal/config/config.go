@@ -9,15 +9,16 @@ import (
 	"strings"
 	"sync"
 
-	"ssh-manager/internal/sshlib"
+	"sshx/internal/sshlib"
 
 	"github.com/zalando/go-keyring"
 )
 
 const (
-	ConfigFileName     = "ssh-manager.json"
-	keyringServiceName = "ssh_manager_cli"
-	keyPassSuffix      = "_key_pass"
+	ConfigFileName       = "sshx.json"
+	LegacyConfigFileName = "ssh-manager.json"
+	keyringServiceName   = "sshx_cli"
+	keyPassSuffix        = "_key_pass"
 )
 
 // Server defines an SSH host configuration.
@@ -78,7 +79,7 @@ var (
 	cfgMu sync.RWMutex
 )
 
-// GetConfigPath returns ~/.ssh/ssh-manager.json.
+// GetConfigPath returns ~/.ssh/sshx.json.
 func GetConfigPath() (string, error) {
 	home, err := os.UserHomeDir()
 	if err != nil {
@@ -91,7 +92,7 @@ func GetConfigPath() (string, error) {
 	return filepath.Join(sshDir, ConfigFileName), nil
 }
 
-// LoadConfig reads the configuration file from ~/.ssh/ssh-manager.json.
+// LoadConfig reads the configuration file from ~/.ssh/sshx.json.
 func LoadConfig() (*Config, error) {
 	cfgMu.Lock()
 	defer cfgMu.Unlock()
@@ -139,6 +140,19 @@ func migrateLegacy(cfg *Config) {
 	if err != nil {
 		return
 	}
+
+	// 1. Check if ~/.ssh/ssh-manager.json exists (previous version)
+	smPath := filepath.Join(home, ".ssh", LegacyConfigFileName)
+	if data, err := os.ReadFile(smPath); err == nil {
+		var smCfg Config
+		if err := json.Unmarshal(data, &smCfg); err == nil && len(smCfg.Servers) > 0 {
+			cfg.Settings = smCfg.Settings
+			cfg.Servers = smCfg.Servers
+			return
+		}
+	}
+
+	// 2. Check if ~/.server_manager.json exists (original legacy)
 	legacyPath := filepath.Join(home, ".server_manager.json")
 	data, err := os.ReadFile(legacyPath)
 	if err == nil {
@@ -184,7 +198,7 @@ func migrateLegacy(cfg *Config) {
 	}
 }
 
-// SaveConfig atomically writes the configuration to ~/.ssh/ssh-manager.json.
+// SaveConfig atomically writes the configuration to ~/.ssh/sshx.json.
 func SaveConfig(cfg *Config) error {
 	cfgMu.Lock()
 	defer cfgMu.Unlock()
@@ -227,9 +241,10 @@ func GetServerPassword(s *Server) string {
 	if err == nil && pw != "" {
 		return pw
 	}
-	// Fallback to legacy service name
-	pwLegacy, err := keyring.Get("server_manager_cli", s.Name)
-	if err == nil && pwLegacy != "" {
+	if pwLegacy, err := keyring.Get("ssh_manager_cli", s.Name); err == nil && pwLegacy != "" {
+		return pwLegacy
+	}
+	if pwLegacy, err := keyring.Get("server_manager_cli", s.Name); err == nil && pwLegacy != "" {
 		return pwLegacy
 	}
 	return ""

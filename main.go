@@ -11,9 +11,9 @@ import (
 	"syscall"
 	"time"
 
-	"ssh-manager/internal/config"
-	"ssh-manager/internal/sshlib"
-	"ssh-manager/internal/tui"
+	"sshx/internal/config"
+	"sshx/internal/sshlib"
+	"sshx/internal/tui"
 
 	tea "github.com/charmbracelet/bubbletea"
 )
@@ -506,5 +506,5 @@ Usage:
   sshx sync [push|pull]          Backup or restore configuration to/from GitHub Secret Gist
 
 Configuration:
-  Stored in ~/.ssh/ssh-manager.json (standalone, does not modify system ~/.ssh/config)`)
+  Stored in ~/.ssh/sshx.json (standalone, does not modify system ~/.ssh/config)`)
 }

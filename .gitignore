@@ -3,3 +3,4 @@ build/
 .DS_Store
 sshx
 ssh-manager-wails
+sshx-wails

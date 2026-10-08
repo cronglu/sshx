@@ -23,7 +23,7 @@ type Config struct {
 func Init(cfg *Config) {
 	if cfg == nil {
 		cfg = &Config{
-			LogPath: "ssh-manager.log",
+			LogPath: "sshx.log",
 			Debug:   false,
 			Console: true,
 		}
@@ -31,7 +31,7 @@ func Init(cfg *Config) {
 
 	// Set defaults if zero values
 	if cfg.LogPath == "" {
-		cfg.LogPath = "ssh-manager.log"
+		cfg.LogPath = "sshx.log"
 	}
 	if cfg.MaxSize == 0 {
 		cfg.MaxSize = 10
