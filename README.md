@@ -178,6 +178,16 @@ sshx sync pull
 
 ---
 
+## 🗺️ Roadmap & 待办优化
+
+关于未来演进方向与架构设计详情，请参阅 [TODO.md](file:///Users/crl/www/self-www/ai/sshx/TODO.md)。
+
+- [ ] **并发连接池 (Concurrent SSH Connection Pool & Multiplexing)**：对标 OpenSSH `ControlMaster/ControlPersist`，多会话/通道复用单条底层连接，空闲保活与自动重连，大幅降低跨跳板机与频繁 CLI 调用的握手开销（目标响应时间 < 10ms）。
+- [ ] **SFTP 极速文件互传**：纯 Go SFTP 集成，支持 `sshx sftp <alias>` 与文件推拉。
+- [ ] **终端会话录制与审计**：集成 asciinema 兼容的 `.cast` 终端操作录制。
+
+---
+
 ## 📄 License
 
-MIT License. See [LICENSE](file:///Users/crl/www/self-www/ai/ssh-manager/LICENSE) for details.
+MIT License. See [LICENSE](file:///Users/crl/www/self-www/ai/sshx/LICENSE) for details.
