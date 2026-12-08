@@ -5,9 +5,9 @@
 //
 // Examples:
 //
-//	sshtest --host 10.0.35.39 --user uos --password 'Uniontech@2023'
-//	sshtest --host 10.0.35.40 --user uos --common --bastion-host 10.0.35.39 --bastion-user uos
-//	sshtest --host 10.0.35.40 --user uos --key ~/.ssh/id_ed25519
+//	sshtest --host 192.168.1.10 --user admin --password 'YourPassword'
+//	sshtest --host 192.168.1.20 --user admin --common --bastion-host 192.168.1.10 --bastion-user admin
+//	sshtest --host 192.168.1.20 --user admin --key ~/.ssh/id_ed25519
 package main
 
 import (

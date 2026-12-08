@@ -17,7 +17,7 @@ import (
 type TunnelRule struct {
 	Type        string `json:"type"`                  // "local" (-L), "remote" (-R), "dynamic" (-D)
 	Local       string `json:"local"`                 // e.g. "127.0.0.1:5900", ":5900", "127.0.0.1:1080"
-	Remote      string `json:"remote,omitempty"`      // e.g. "10.20.13.115:5900", "localhost:3000"
+	Remote      string `json:"remote,omitempty"`      // e.g. "192.168.1.50:5900", "localhost:3000"
 	Description string `json:"description,omitempty"` // e.g. "VNC Desktop", "NewAPI", "SOCKS5 Proxy"
 	AutoStart   bool   `json:"autoStart,omitempty"`   // automatically start with SSH connection
 }

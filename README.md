@@ -16,7 +16,7 @@ Built to completely replace `sshpass`, eliminating the hassle of manually typing
   - **Blazing Fast CLI & FZF**: Instant connect via `sshx <alias>` or fuzzy picker `sshx fzf`.
 - **All-Round Port Forwarding & Tunnels (`-L`, `-R`, `-D`)**:
   - **`-L` (Local Port Forwarding)**: Map remote internal services (e.g. VNC `5900`, NewAPI `3000`) to local ports.
-  - **`-D` (Dynamic SOCKS5 Proxy)**: Built-in RFC 1928 SOCKS5 proxy server (e.g. `127.0.0.1:1080`) for full intranet subnet roaming (such as `10.0.0.0/8`).
+  - **`-D` (Dynamic SOCKS5 Proxy)**: Built-in RFC 1928 SOCKS5 proxy server (e.g. `127.0.0.1:1080`) for full intranet subnet roaming (such as `192.168.0.0/16`).
   - **`-R` (Remote Port Forwarding)**: Reverse tunnels.
   - Run tunnels concurrently with interactive SSH shells, or run standalone in the background/foreground.
 - **Arbitrary Multi-Hop Bastion (Jump Host) Support**:
@@ -81,39 +81,39 @@ sshx
 #### A. 别名极速直连（已保存的主机 - 彻底告别输 IP 和密码）
 ```bash
 # 敲别名直连终端（若唯一匹配直接连，模糊多项则进入 fzf）
-sshx 238
-sshx 197
+sshx bastion
+sshx web-01
 
 # 快捷探测主机延迟与鉴权方式
-sshx test 238
-sshx test 197
+sshx test bastion
+sshx test web-01
 
 # 快捷免密执行远端命令
-sshx exec 238 "hostname && uname -a"
+sshx exec bastion "hostname && uname -a"
 
 # 快捷在当前前台/后台开启隧道 (-L, -R, -D)
-sshx tunnel 238
+sshx tunnel bastion
 
 # 一键免密推送公钥
-sshx copy-id 238
+sshx copy-id bastion
 ```
 
 #### B. 临时主机直连（1:1 平替 sshpass，甚至更省事）
 ```bash
 # 1. 替代 sshpass 显式传密方式（连 ssh 三个字母都不用打）
-# 等价于: sshpass -p 'Uniontech@2023' ssh mode@10.0.35.197
-sshx -p 'Uniontech@2023' mode@10.0.35.197
-sshx -pUniontech@2023 mode@10.0.35.197
+# 等价于: sshpass -p 'YourPassword' ssh admin@192.168.1.20
+sshx -p 'YourPassword' admin@192.168.1.20
+sshx -pYourPassword admin@192.168.1.20
 
 # 2. 连密码都不想输：自动尝试内置常用密码与 ~/.ssh/ 默认公钥
-sshx mode@10.0.35.197
-sshx mode@10.0.35.238
+sshx admin@192.168.1.20
+sshx admin@192.168.1.10
 
 # 3. 临时机器直接带跳板机
-sshx -J 238 -p 'Uniontech@2023' ut003446@10.20.13.115
+sshx -J bastion -p 'YourPassword' deploy@192.168.10.50
 
 # 4. 临时机器直接执行命令
-sshx -p 'Uniontech@2023' mode@10.0.35.197 "hostname"
+sshx -p 'YourPassword' admin@192.168.1.20 "hostname"
 ```
 
 #### C. 管理与云同步
@@ -137,40 +137,40 @@ sshx sync pull
 {
   "version": 1,
   "settings": {
-    "defaultPrivateKey": "~/.ssh/id_rsa_uos"
+    "defaultPrivateKey": "~/.ssh/id_ed25519"
   },
   "servers": {
-    "238": {
-      "name": "238",
-      "group": "wh_arm",
-      "host": "10.0.35.238",
+    "bastion": {
+      "name": "bastion",
+      "group": "production",
+      "host": "192.168.1.10",
       "port": 22,
-      "user": "mode",
+      "user": "admin",
       "authMethod": "auto",
-      "password": "Uniontech@2023",
+      "password": "YourPassword",
       "useCommonPasswords": true,
       "tunnels": [
         {
           "type": "local",
           "local": "127.0.0.1:5900",
-          "remote": "10.20.13.115:5900",
+          "remote": "192.168.10.50:5900",
           "description": "VNC Desktop"
         },
         {
           "type": "dynamic",
           "local": "127.0.0.1:1080",
-          "description": "SOCKS5 Proxy for 10.0.0.0/8"
+          "description": "SOCKS5 Proxy for 192.168.0.0/16"
         }
       ]
     },
-    "197": {
-      "name": "197",
-      "group": "wh_arm",
-      "host": "10.0.35.197",
+    "web-01": {
+      "name": "web-01",
+      "group": "production",
+      "host": "192.168.1.20",
       "port": 22,
-      "user": "mode",
+      "user": "deploy",
       "authMethod": "auto",
-      "privateKeyPath": "~/.ssh/id_rsa_uos"
+      "privateKeyPath": "~/.ssh/id_ed25519"
     }
   }
 }

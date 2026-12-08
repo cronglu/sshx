@@ -198,7 +198,7 @@ func newTunnelForm() TunnelForm {
 	labels := []string{
 		"Tunnel Type (local / remote / dynamic)",
 		"Local Address (e.g. 127.0.0.1:5900)",
-		"Remote Address (e.g. 10.20.13.115:5900, leave empty for dynamic)",
+		"Remote Address (e.g. 192.168.1.50:5900, leave empty for dynamic)",
 		"Description",
 	}
 

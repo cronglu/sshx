@@ -26,7 +26,7 @@
    - 全局最大连接数与每主机最大连接数限制（`MaxOpenConnsPerHost`, `MaxIdleConnsPerHost`）。
 4. **双模式支持 (Dual Architecture Support)**：
    - **进程内连接池 (In-Process Pool)**：针对 TUI 交互界面、批量巡检、多隧道运行（Tunnel Daemon），直接在 Go 内存中维护 `SSHPool` 实例。
-   - **跨进程复用 / ControlMaster 守护模式 (IPC Socket Pool)**：针对多次独立 CLI 命令调用（如连续执行 `sshx 238 "df -h"`、`sshx 238 "uptime"`），支持通过后台轻量 Unix Domain Socket 守护进程（或驻留代理）共享主连接。
+   - **跨进程复用 / ControlMaster 守护模式 (IPC Socket Pool)**：针对多次独立 CLI 命令调用（如连续执行 `sshx web-01 "df -h"`、`sshx web-01 "uptime"`），支持通过后台轻量 Unix Domain Socket 守护进程（或驻留代理）共享主连接。
 
 #### 🏗️ 架构与接口设计草案
 

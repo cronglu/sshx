@@ -11,7 +11,7 @@ func TestTunnelRuleNormalize(t *testing.T) {
 		expLoc string
 	}{
 		{
-			input:  TunnelRule{Type: "-L", Local: "5900", Remote: "10.20.13.115:5900"},
+			input:  TunnelRule{Type: "-L", Local: "5900", Remote: "192.168.1.50:5900"},
 			expTyp: "-l",
 			expLoc: "127.0.0.1:5900",
 		},

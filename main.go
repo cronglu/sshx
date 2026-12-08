@@ -487,7 +487,7 @@ func printUsage() {
 
 Usage:
   # 1. Quick Connect (Saved Servers - No Password/IP Typing!)
-  sshx <server-name>             Connect directly by alias (e.g. sshx 238, sshx 197)
+  sshx <server-name>             Connect directly by alias (e.g. sshx bastion, sshx web-01)
   sshx connect <server-name>     Connect to interactive SSH terminal session
   sshx exec <server-name> <cmd>  Execute remote command directly
 
